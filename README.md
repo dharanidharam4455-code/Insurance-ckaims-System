@@ -3,289 +3,1098 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dharanidharan P | Portfolio</title>
+<title>Insurance Claim System</title>
+
 <style>
-  :root {
-    --bg: #0d1117;
-    --card: #161b22;
-    --accent: #58a6ff;
-    --accent2: #3fb950;
-    --text: #e6edf3;
-    --muted: #8b949e;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    scroll-behavior: smooth;
-  }
-  nav {
-    position: fixed; top:0; width:100%;
-    background: rgba(13,17,23,0.9);
-    backdrop-filter: blur(8px);
-    display:flex; justify-content:space-between; align-items:center;
-    padding: 15px 40px; z-index:1000;
-    border-bottom: 1px solid #21262d;
-  }
-  nav .logo { font-weight:bold; color:var(--accent); font-size:1.2rem; }
-  nav ul { display:flex; list-style:none; gap:25px; }
-  nav ul li a { color:var(--text); text-decoration:none; font-size:0.95rem; transition:.3s; }
-  nav ul li a:hover { color:var(--accent); }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
 
-  section { padding: 100px 10% 60px; }
+    body {
+        background: #f3f7fc;
+        color: #1e293b;
+        overflow-x: hidden;
+    }
 
-  .hero {
-    display:flex; align-items:center; justify-content:space-between;
-    flex-wrap: wrap; min-height: 90vh; gap:40px;
-  }
-  .hero-text h1 { font-size:2.8rem; }
-  .hero-text h1 span { color:var(--accent); }
-  .hero-text p.role { color:var(--accent2); font-size:1.3rem; margin:10px 0; }
-  .hero-text p.desc { color:var(--muted); max-width:500px; line-height:1.6; margin-bottom:25px; }
-  .btn {
-    display:inline-block; padding:12px 28px; margin-right:10px;
-    background:var(--accent); color:#0d1117; border-radius:6px;
-    text-decoration:none; font-weight:600; transition:.3s;
-  }
-  .btn:hover { background:var(--accent2); }
-  .btn.outline { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+    /* ---------- HEADER ---------- */
 
-  .hero-img img {
-    width: 280px; height: 280px; object-fit:cover;
-    border-radius:50%; border:4px solid var(--accent);
-    box-shadow: 0 0 40px rgba(88,166,255,0.4);
-  }
+    header {
+        height: 70px;
+        background: linear-gradient(135deg, #0f4c81, #1677b8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6%;
+        box-shadow: 0 4px 15px rgba(0,0,0,.12);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
 
-  h2.section-title {
-    font-size:2rem; margin-bottom:35px; text-align:center;
-    position:relative;
-  }
-  h2.section-title::after {
-    content:''; display:block; width:60px; height:3px;
-    background:var(--accent); margin:10px auto 0;
-  }
+    .logo {
+        font-size: 22px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
 
-  .about-text { max-width:800px; margin:0 auto; text-align:center; color:var(--muted); line-height:1.8; font-size:1.05rem; }
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: white;
+        color: #1677b8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+    }
 
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+    nav {
+        display: flex;
+        gap: 25px;
+    }
 
-  .card {
-    background:var(--card); padding:25px; border-radius:12px;
-    border:1px solid #21262d; transition:.3s;
-  }
-  .card:hover { transform:translateY(-5px); border-color:var(--accent); }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        opacity: .9;
+        transition: .3s;
+    }
 
-  .skill-tag {
-    display:inline-block; background:#21262d; color:var(--accent);
-    padding:6px 14px; border-radius:20px; margin:5px 5px 0 0; font-size:0.9rem;
-  }
+    nav a:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
 
-  .timeline-item {
-    background:var(--card); border-left:3px solid var(--accent);
-    padding:20px; border-radius:8px; margin-bottom:20px; position:relative;
-  }
-  .timeline-item h3 { color:var(--accent); }
-  .timeline-item .date { color:var(--muted); font-size:0.85rem; float:right; }
-  .timeline-item ul { margin:10px 0 0 20px; color:var(--muted); }
-  .timeline-item ul li { margin-bottom:5px; }
+    /* ---------- HERO ---------- */
 
-  .project-card h3 { color:var(--accent2); margin-bottom:10px; }
-  .project-card ul { margin-left:18px; color:var(--muted); }
-  .project-card ul li { margin-bottom:6px; }
+    .hero {
+        min-height: 420px;
+        padding: 70px 8%;
+        background: linear-gradient(120deg, #eaf6ff, #ffffff);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
 
-  .cert-list { list-style:none; }
-  .cert-list li {
-    background:var(--card); padding:14px 20px; border-radius:8px;
-    margin-bottom:10px; border-left:4px solid var(--accent2);
-  }
+    .hero-text {
+        max-width: 550px;
+        animation: slideLeft 1s ease;
+        z-index: 2;
+    }
 
-  footer {
-    text-align:center; padding:30px; color:var(--muted);
-    border-top:1px solid #21262d; margin-top:40px;
-  }
-  footer a { color:var(--accent); text-decoration:none; }
+    .hero-text h1 {
+        font-size: 48px;
+        line-height: 1.1;
+        color: #123b5d;
+        margin-bottom: 20px;
+    }
 
-  .contact-info { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:20px; }
-  .contact-info a { color:var(--text); text-decoration:none; background:var(--card); padding:12px 20px; border-radius:8px; border:1px solid #21262d; }
-  .contact-info a:hover { border-color:var(--accent); color:var(--accent); }
+    .hero-text h1 span {
+        color: #1685c7;
+    }
 
-  @media(max-width:768px){
-    nav ul { display:none; }
-    .hero { flex-direction:column-reverse; text-align:center; }
-    .hero-text p.desc { margin:0 auto 25px; }
-  }
+    .hero-text p {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #64748b;
+        margin-bottom: 28px;
+    }
+
+    .btn {
+        border: none;
+        padding: 14px 25px;
+        border-radius: 8px;
+        background: #1685c7;
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+        transition: .3s;
+        box-shadow: 0 8px 20px rgba(22,133,199,.25);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        background: #0f6da7;
+    }
+
+    /* ---------- ANIMATED SHIELD ---------- */
+
+    .hero-art {
+        width: 330px;
+        height: 330px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .shield {
+        width: 190px;
+        height: 220px;
+        background: linear-gradient(145deg, #1685c7, #0c5790);
+        clip-path: polygon(
+            50% 0,
+            92% 15%,
+            88% 62%,
+            70% 82%,
+            50% 100%,
+            30% 82%,
+            12% 62%,
+            8% 15%
+        );
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 80px;
+        box-shadow: 0 20px 50px rgba(15,76,129,.3);
+        position: relative;
+        z-index: 2;
+    }
+
+    .circle {
+        position: absolute;
+        border: 2px solid rgba(22,133,199,.2);
+        border-radius: 50%;
+        animation: pulse 3s infinite;
+    }
+
+    .circle:nth-child(1) {
+        width: 240px;
+        height: 240px;
+    }
+
+    .circle:nth-child(2) {
+        width: 300px;
+        height: 300px;
+        animation-delay: .7s;
+    }
+
+    /* ---------- STATS ---------- */
+
+    .stats {
+        padding: 40px 8%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: -30px;
+        position: relative;
+        z-index: 5;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 30px rgba(15,50,80,.08);
+        transition: .3s;
+        animation: fadeUp .8s ease backwards;
+    }
+
+    .stat-card:nth-child(2) {
+        animation-delay: .15s;
+    }
+
+    .stat-card:nth-child(3) {
+        animation-delay: .3s;
+    }
+
+    .stat-card:nth-child(4) {
+        animation-delay: .45s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .stat-icon {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: bold;
+        color: #0f4c81;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    /* ---------- CLAIM SECTION ---------- */
+
+    .container {
+        width: 84%;
+        margin: 30px auto 80px;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+        color: #123b5d;
+    }
+
+    .section-title p {
+        color: #64748b;
+        margin-top: 8px;
+    }
+
+    .claim-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 25px;
+    }
+
+    /* ---------- CLAIM FORM ---------- */
+
+    .claim-form,
+    .claim-status {
+        background: white;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(15,50,80,.08);
+    }
+
+    .claim-form h3,
+    .claim-status h3 {
+        margin-bottom: 22px;
+        color: #123b5d;
+    }
+
+    .form-group {
+        margin-bottom: 17px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dbe5ef;
+        border-radius: 8px;
+        outline: none;
+        transition: .3s;
+    }
+
+    .form-group textarea {
+        height: 80px;
+        resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #1685c7;
+        box-shadow: 0 0 0 3px rgba(22,133,199,.1);
+    }
+
+    /* ---------- STATUS ---------- */
+
+    .claim-id {
+        background: #eef8ff;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 35px;
+        color: #0f6da7;
+        font-weight: 600;
+    }
+
+    .timeline {
+        position: relative;
+        margin-left: 15px;
+    }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 15px;
+        width: 3px;
+        height: 80%;
+        background: #dceaf4;
+    }
+
+    .step {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 35px;
+        position: relative;
+        opacity: .4;
+        transition: .5s;
+    }
+
+    .step.active {
+        opacity: 1;
+    }
+
+    .step.completed {
+        opacity: 1;
+    }
+
+    .step-icon {
+        width: 35px;
+        height: 35px;
+        background: #e4edf5;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        transition: .5s;
+    }
+
+    .step.active .step-icon,
+    .step.completed .step-icon {
+        background: #1685c7;
+        color: white;
+        box-shadow: 0 0 0 6px rgba(22,133,199,.1);
+    }
+
+    .step-info h4 {
+        color: #334155;
+        margin-bottom: 4px;
+    }
+
+    .step-info p {
+        font-size: 13px;
+        color: #94a3b8;
+    }
+
+    .status-badge {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        background: #eaf6ff;
+        color: #1685c7;
+    }
+
+    /* ---------- PROCESS ---------- */
+
+    .process {
+        padding: 70px 8%;
+        background: #0f4c81;
+        color: white;
+    }
+
+    .process h2 {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .process-card {
+        text-align: center;
+        position: relative;
+    }
+
+    .process-number {
+        width: 65px;
+        height: 65px;
+        margin: auto auto 15px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.12);
+        border: 2px solid rgba(255,255,255,.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: bold;
+        animation: glow 2s infinite alternate;
+    }
+
+    .process-card h3 {
+        margin-bottom: 8px;
+    }
+
+    .process-card p {
+        font-size: 13px;
+        color: #c9e5f7;
+        line-height: 1.6;
+    }
+
+    /* ---------- FOOTER ---------- */
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #64748b;
+        background: white;
+        font-size: 13px;
+    }
+
+    /* ---------- TOAST ---------- */
+
+    .toast {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        background: #123b5d;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        transform: translateX(150%);
+        transition: .5s;
+        z-index: 200;
+    }
+
+    .toast.show {
+        transform: translateX(0);
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+
+    @keyframes slideLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(.8);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1.2);
+            opacity: 0;
+        }
+    }
+
+    @keyframes glow {
+        from {
+            box-shadow: 0 0 5px rgba(255,255,255,.1);
+        }
+        to {
+            box-shadow: 0 0 25px rgba(255,255,255,.3);
+        }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media(max-width: 900px) {
+
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            gap: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 38px;
+        }
+
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .claim-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .process-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav {
+            display: none;
+        }
+    }
+
+    @media(max-width: 550px) {
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .process-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-art {
+            transform: scale(.8);
+        }
+
+        .container {
+            width: 92%;
+        }
+    }
 </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="logo">Dharanidharan.P</div>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#internships">Internships</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certifications">Certificates</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<!-- HEADER -->
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        InsureFlow
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#claims">Claims</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Support</a>
+    </nav>
+</header>
+
 
 <!-- HERO -->
+
 <section class="hero" id="home">
-  <div class="hero-text">
-    <h1>Hi, I'm <span>Dharanidharan P</span></h1>
-    <p class="role">Computer Science Engineering Student</p>
-    <p class="desc">Motivated CSE student skilled in Java, Python, HTML, CSS, and Data Structures. 
-    Hands-on experience in Web Development and Cloud Computing through internships. 
-    Passionate about software development, problem-solving, and building practical applications.</p>
-    <a href="#projects" class="btn">View Projects</a>
-    <a href="#contact" class="btn outline">Contact Me</a>
-  </div>
-  <div class="hero-img">
-    <img src="profile.jpg" alt="Dharanidharan P">
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-  <p class="about-text">
-    I'm currently pursuing my B.E. in Computer Science and Engineering at K.S.R. College of Engineering, Tiruchengode, 
-    with a CGPA of 7.6. I enjoy learning new technologies, web designing, and building real-world applications. 
-    I have completed internships in Web Development and Cloud Computing, gaining practical exposure to responsive 
-    design, cloud infrastructure (IaaS/PaaS/SaaS), and application development.
-  </p>
-</section>
+    <div class="hero-text">
 
-<!-- SKILLS -->
-<section id="skills">
-  <h2 class="section-title">Core Skills</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>💻 Programming</h3>
-      <span class="skill-tag">Java</span><span class="skill-tag">Python</span>
+        <h1>
+            Smart & Simple
+            <span>Insurance Claims</span>
+        </h1>
+
+        <p>
+            Submit your insurance claim, upload your documents,
+            track approval status and receive updates — all from
+            one simple platform.
+        </p>
+
+        <button class="btn" onclick="scrollToClaims()">
+            Start a Claim →
+        </button>
+
     </div>
-    <div class="card">
-      <h3>🌐 Web Development</h3>
-      <span class="skill-tag">HTML</span><span class="skill-tag">CSS</span>
+
+    <div class="hero-art">
+
+        <div class="circle"></div>
+        <div class="circle"></div>
+
+        <div class="shield">
+            ✓
+        </div>
+
     </div>
-    <div class="card">
-      <h3>📊 Data Structures</h3>
-      <span class="skill-tag">Arrays</span><span class="skill-tag">Linked List</span>
-      <span class="skill-tag">Stack</span><span class="skill-tag">Queue</span>
-      <span class="skill-tag">Tree</span>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number" data-target="1284">0</div>
+        <div class="stat-label">Total Claims</div>
     </div>
-    <div class="card">
-      <h3>🎨 UI/UX Designing</h3>
-      <span class="skill-tag">Wireframing</span><span class="skill-tag">Responsive Design</span>
+
+    <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-number" data-target="186">0</div>
+        <div class="stat-label">Claims Processing</div>
     </div>
-  </div>
-</section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <h2 class="section-title">Education</h2>
-
-  <div class="timeline-item">
-    <span class="date">2023 – Present</span>
-    <h3>B.E. Computer Science and Engineering</h3>
-    <p>K.S.R. College of Engineering, Tiruchengode</p>
-    <p>CGPA: 7.6</p>
-  </div>
-
-  <div class="timeline-item">
-    <span class="date">2022 – 2023</span>
-    <h3>Higher Secondary Certificate</h3>
-    <p>Equitas Gurukul Matric HR Sec School, Karur</p>
-    <p>Percentage: 78.6%</p>
-  </div>
-
-  <div class="timeline-item">
-    <span class="date">2020 – 2021</span>
-    <h3>Secondary School Leaving Certificate</h3>
-    <p>Equitas Gurukul Matric HR Sec School, Karur</p>
-    <p>Percentage: 90%</p>
-  </div>
-</section>
-
-<!-- INTERNSHIPS -->
-<section id="internships">
-  <h2 class="section-title">Internships</h2>
-
-  <div class="timeline-item">
-    <span class="date">July 2024</span>
-    <h3>Web Development Intern – Accent Techno Soft, Coimbatore</h3>
-    <ul>
-      <li>Developed responsive web pages using HTML and CSS</li>
-      <li>Applied responsive design for mobile-friendly websites</li>
-      <li>Worked on cross-browser compatibility</li>
-      <li>Assisted in testing and debugging websites</li>
-      <li>Collaborated with designers to implement layouts</li>
-    </ul>
-  </div>
-
-  <div class="timeline-item">
-    <span class="date">June 2025</span>
-    <h3>Cloud Computing Intern – Infronix, Coimbatore</h3>
-    <ul>
-      <li>Worked with IaaS, PaaS and SaaS concepts</li>
-      <li>Managed virtual machines, storage and networking resources</li>
-      <li>Implemented basic cloud security practices</li>
-      <li>Monitored cloud resources and optimized performance</li>
-      <li>Worked on cloud-based real-world projects</li>
-    </ul>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <h2 class="section-title">Projects</h2>
-  <div class="grid">
-    <div class="card project-card">
-      <h3>🪪 Student Database for Identity Generation</h3>
-      <ul>
-        <li>Developed a Java application for student identity card generation</li>
-        <li>Stored student information using MySQL</li>
-        <li>Implemented automatic ID card generation</li>
-      </ul>
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" data-target="967">0</div>
+        <div class="stat-label">Approved Claims</div>
     </div>
-    <div class="card project-card">
-      <h3>🛡️ Insurance Application</h3>
-      <ul>
-        <li>Viewing insurance policy details</li>
-        <li>Applying for insurance and verification</li>
-      </ul>
+
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-number" data-target="84">0</div>
+        <div class="stat-label">₹ Lakhs Paid</div>
     </div>
-  </div>
+
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <h2 class="section-title">Certifications</h2>
-  <ul class="cert-list">
-    <li>🏅 NPTEL – Sustainable Happiness</li>
-    <li>🏅 MATLAB – Regression with Deep Learning</li>
-    <li>🏅 MATLAB – Onramp</li>
-    <li>🏅 UiPath – Diploma of Completion</li>
-    <li>🏅 NPTEL – Cloud Computing</li>
-  </ul>
+
+<!-- CLAIM SYSTEM -->
+
+<section class="container" id="claims">
+
+    <div class="section-title">
+
+        <h2>Insurance Claim System</h2>
+
+        <p>
+            Submit a new claim or track an existing claim
+        </p>
+
+    </div>
+
+
+    <div class="claim-layout">
+
+        <!-- FORM -->
+
+        <div class="claim-form">
+
+            <h3>📄 Submit New Claim</h3>
+
+            <form id="claimForm">
+
+                <div class="form-group">
+
+                    <label>Policy Number</label>
+
+                    <input
+                        type="text"
+                        id="policy"
+                        placeholder="Example: POL-2026-001"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Claim Type</label>
+
+                    <select id="claimType" required>
+
+                        <option value="">Select Claim Type</option>
+                        <option>Vehicle Accident</option>
+                        <option>Health Insurance</option>
+                        <option>Property Damage</option>
+                        <option>Travel Insurance</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Incident Date</label>
+
+                    <input
+                        type="date"
+                        id="incidentDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Estimated Amount</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="₹ Amount"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe what happened..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button class="btn" type="submit">
+                    Submit Claim 🚀
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="claim-status">
+
+            <h3>🔎 Claim Tracking</h3>
+
+            <div class="claim-id">
+                Claim ID: <strong id="claimID">CLM-2026-4821</strong>
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="step completed">
+
+                    <div class="step-icon">✓</div>
+
+                    <div class="step-info">
+                        <h4>Claim Submitted</h4>
+                        <p>Documents received successfully</p>
+                        <span class="status-badge">Completed</span>
+                    </div>
+
+                </div>
+
+
+                <div class="step active">
+
+                    <div class="step-icon">🔍</div>
+
+                    <div class="step-info">
+                        <h4>Under Review</h4>
+                        <p>Our team is verifying your claim</p>
+                        <span class="status-badge">Processing</span>
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon">✓</div>
+
+                    <div class="step-info">
+                        <h4>Claim Approved</h4>
+                        <p>Approval decision will appear here</p>
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon">₹</div>
+
+                    <div class="step-info">
+                        <h4>Payment Released</h4>
+                        <p>Payment will be transferred</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">Get In Touch</h2>
-  <div class="contact-info">
-    <a href="mailto:dharanidharam4455@gmail.com">📧 dharanidharam4455@gmail.com</a>
-    <a href="tel:9500671825">📱 9500671825</a>
-    <a href="https://linkedin.com/in/dharani-dharan-94a0a6292" target="_blank">🔗 LinkedIn</a>
-  </div>
+
+<!-- PROCESS -->
+
+<section class="process" id="process">
+
+    <h2>How Insurance Claims Work</h2>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+
+            <div class="process-number">01</div>
+
+            <h3>Submit</h3>
+
+            <p>
+                Submit your claim with policy and incident details.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">02</div>
+
+            <h3>Verify</h3>
+
+            <p>
+                Our claim team verifies documents and incident details.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">03</div>
+
+            <h3>Approve</h3>
+
+            <p>
+                The claim is reviewed and an approval decision is made.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">04</div>
+
+            <h3>Payment</h3>
+
+            <p>
+                Approved claim amounts are transferred to the customer.
+            </p>
+
+        </div>
+
+    </div>
+
 </section>
 
-<footer>
-  <p>© 2025 Dharanidharan P | Built with ❤️ | Vengamedu, Karur, Tamil Nadu</p>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    © 2026 InsureFlow — Insurance Claim Management System
+
 </footer>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    Claim submitted successfully! 🎉
+</div>
+
+
+<script>
+
+    /* ---------- COUNTER ANIMATION ---------- */
+
+    const counters = document.querySelectorAll(".stat-number");
+
+    counters.forEach(counter => {
+
+        const target = Number(counter.dataset.target);
+
+        let current = 0;
+
+        const increment = target / 80;
+
+        const updateCounter = () => {
+
+            current += increment;
+
+            if (current < target) {
+
+                counter.textContent =
+                    Math.floor(current).toLocaleString();
+
+                requestAnimationFrame(updateCounter);
+
+            } else {
+
+                counter.textContent =
+                    target.toLocaleString();
+
+            }
+
+        };
+
+        updateCounter();
+
+    });
+
+
+    /* ---------- SCROLL ---------- */
+
+    function scrollToClaims() {
+
+        document.getElementById("claims")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* ---------- CLAIM SUBMISSION ---------- */
+
+    const form = document.getElementById("claimForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const policy =
+            document.getElementById("policy").value;
+
+        const claimType =
+            document.getElementById("claimType").value;
+
+        /* Generate random claim ID */
+
+        const randomNumber =
+            Math.floor(1000 + Math.random() * 9000);
+
+        const claimID =
+            "CLM-2026-" + randomNumber;
+
+        document.getElementById("claimID")
+            .textContent = claimID;
+
+
+        /* Show notification */
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
+
+        /* Reset form */
+
+        form.reset();
+
+
+        /* Animate claim status */
+
+        animateClaim();
+
+    });
+
+
+    /* ---------- CLAIM STATUS ANIMATION ---------- */
+
+    function animateClaim() {
+
+        const steps =
+            document.querySelectorAll(".step");
+
+        steps.forEach(step => {
+
+            step.classList.remove("active");
+
+        });
+
+
+        steps[0].classList.add("completed");
+
+
+        setTimeout(() => {
+
+            steps[1].classList.add("active");
+
+        }, 500);
+
+
+        setTimeout(() => {
+
+            steps[2].classList.add("active");
+
+        }, 2500);
+
+
+        setTimeout(() => {
+
+            steps[3].classList.add("active");
+
+        }, 4500);
+
+    }
+
+
+    /* ---------- SCROLL REVEAL ---------- */
+
+    const cards =
+        document.querySelectorAll(".stat-card, .claim-form, .claim-status");
+
+    const observer =
+        new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.style.animation =
+                        "fadeUp .7s ease forwards";
+
+                }
+
+            });
+
+        }, {
+            threshold: .2
+        });
+
+
+    cards.forEach(card => observer.observe(card));
+
+</script>
 
 </body>
 </html>
