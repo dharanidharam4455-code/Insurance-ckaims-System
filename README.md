@@ -6,579 +6,461 @@
 <title>Insurance Claim System</title>
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", Arial, sans-serif;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
 
-    body {
-        background: #f3f7fc;
-        color: #1e293b;
-        overflow-x: hidden;
-    }
+body {
+    background: #f3f7fc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
 
-    /* ---------- HEADER ---------- */
+header {
+    height: 70px;
+    background: linear-gradient(135deg, #0f4c81, #1677b8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-    header {
-        height: 70px;
-        background: linear-gradient(135deg, #0f4c81, #1677b8);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 6%;
-        box-shadow: 0 4px 15px rgba(0,0,0,.12);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-    }
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-    .logo {
-        font-size: 22px;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    color: #1677b8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
 
-    .logo-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: white;
-        color: #1677b8;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 20px;
-    }
+nav {
+    display: flex;
+    gap: 25px;
+}
 
-    nav {
-        display: flex;
-        gap: 25px;
-    }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        font-size: 14px;
-        opacity: .9;
-        transition: .3s;
-    }
+.hero {
+    min-height: 420px;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #eaf6ff, #ffffff);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-    nav a:hover {
-        opacity: 1;
-        transform: translateY(-2px);
-    }
+.hero-text {
+    max-width: 550px;
+}
 
-    /* ---------- HERO ---------- */
+.hero-text h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    color: #123b5d;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: #1685c7;
+}
+
+.hero-text p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.btn {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    background: #1685c7;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 8px 20px rgba(22,133,199,.25);
+}
+
+.hero-art {
+    width: 330px;
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shield {
+    width: 190px;
+    height: 220px;
+    background: linear-gradient(145deg, #1685c7, #0c5790);
+    clip-path: polygon(
+        50% 0,
+        92% 15%,
+        88% 62%,
+        70% 82%,
+        50% 100%,
+        30% 82%,
+        12% 62%,
+        8% 15%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 80px;
+}
+
+/* ---------- STATS ---------- */
+
+.stats {
+    padding: 40px 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: -30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(15,50,80,.08);
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #0f4c81;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ---------- CLAIM SECTION ---------- */
+
+.container {
+    width: 84%;
+    margin: 30px auto 80px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #123b5d;
+}
+
+.section-title p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.claim-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 25px;
+}
+
+.claim-form,
+.claim-status {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(15,50,80,.08);
+}
+
+.claim-form h3,
+.claim-status h3 {
+    margin-bottom: 22px;
+    color: #123b5d;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe5ef;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group textarea {
+    height: 80px;
+    resize: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1685c7;
+    box-shadow: 0 0 0 3px rgba(22,133,199,.1);
+}
+
+/* ---------- PAYMENT DETAILS ---------- */
+
+.bank-details {
+    display: none;
+    background: #f8fbff;
+    border: 1px solid #dbeaf5;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 17px;
+}
+
+.bank-details .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- STATUS ---------- */
+
+.claim-id {
+    background: #eef8ff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+    color: #0f6da7;
+    font-weight: 600;
+}
+
+.timeline {
+    position: relative;
+    margin-left: 15px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 15px;
+    width: 3px;
+    height: 80%;
+    background: #dceaf4;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+    position: relative;
+    opacity: .4;
+}
+
+.step.active,
+.step.completed {
+    opacity: 1;
+}
+
+.step-icon {
+    width: 35px;
+    height: 35px;
+    background: #e4edf5;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.step.active .step-icon,
+.step.completed .step-icon {
+    background: #1685c7;
+    color: white;
+}
+
+.step-info h4 {
+    color: #334155;
+    margin-bottom: 4px;
+}
+
+.step-info p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.status-badge {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #eaf6ff;
+    color: #1685c7;
+}
+
+/* ---------- PROCESS ---------- */
+
+.process {
+    padding: 70px 8%;
+    background: #0f4c81;
+    color: white;
+}
+
+.process h2 {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.process-card {
+    text-align: center;
+}
+
+.process-number {
+    width: 65px;
+    height: 65px;
+    margin: auto auto 15px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin-bottom: 8px;
+}
+
+.process-card p {
+    font-size: 13px;
+    color: #c9e5f7;
+    line-height: 1.6;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    background: white;
+    font-size: 13px;
+}
+
+/* ---------- TOAST ---------- */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #123b5d;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    transform: translateX(150%);
+    transition: .5s;
+    z-index: 200;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width: 900px) {
 
     .hero {
-        min-height: 420px;
-        padding: 70px 8%;
-        background: linear-gradient(120deg, #eaf6ff, #ffffff);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .hero-text {
-        max-width: 550px;
-        animation: slideLeft 1s ease;
-        z-index: 2;
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
     }
 
     .hero-text h1 {
-        font-size: 48px;
-        line-height: 1.1;
-        color: #123b5d;
-        margin-bottom: 20px;
+        font-size: 38px;
     }
-
-    .hero-text h1 span {
-        color: #1685c7;
-    }
-
-    .hero-text p {
-        font-size: 17px;
-        line-height: 1.7;
-        color: #64748b;
-        margin-bottom: 28px;
-    }
-
-    .btn {
-        border: none;
-        padding: 14px 25px;
-        border-radius: 8px;
-        background: #1685c7;
-        color: white;
-        cursor: pointer;
-        font-size: 15px;
-        transition: .3s;
-        box-shadow: 0 8px 20px rgba(22,133,199,.25);
-    }
-
-    .btn:hover {
-        transform: translateY(-3px) scale(1.03);
-        background: #0f6da7;
-    }
-
-    /* ---------- ANIMATED SHIELD ---------- */
-
-    .hero-art {
-        width: 330px;
-        height: 330px;
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        animation: float 4s ease-in-out infinite;
-    }
-
-    .shield {
-        width: 190px;
-        height: 220px;
-        background: linear-gradient(145deg, #1685c7, #0c5790);
-        clip-path: polygon(
-            50% 0,
-            92% 15%,
-            88% 62%,
-            70% 82%,
-            50% 100%,
-            30% 82%,
-            12% 62%,
-            8% 15%
-        );
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: white;
-        font-size: 80px;
-        box-shadow: 0 20px 50px rgba(15,76,129,.3);
-        position: relative;
-        z-index: 2;
-    }
-
-    .circle {
-        position: absolute;
-        border: 2px solid rgba(22,133,199,.2);
-        border-radius: 50%;
-        animation: pulse 3s infinite;
-    }
-
-    .circle:nth-child(1) {
-        width: 240px;
-        height: 240px;
-    }
-
-    .circle:nth-child(2) {
-        width: 300px;
-        height: 300px;
-        animation-delay: .7s;
-    }
-
-    /* ---------- STATS ---------- */
 
     .stats {
-        padding: 40px 8%;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-        margin-top: -30px;
-        position: relative;
-        z-index: 5;
-    }
-
-    .stat-card {
-        background: white;
-        border-radius: 15px;
-        padding: 25px;
-        box-shadow: 0 8px 30px rgba(15,50,80,.08);
-        transition: .3s;
-        animation: fadeUp .8s ease backwards;
-    }
-
-    .stat-card:nth-child(2) {
-        animation-delay: .15s;
-    }
-
-    .stat-card:nth-child(3) {
-        animation-delay: .3s;
-    }
-
-    .stat-card:nth-child(4) {
-        animation-delay: .45s;
-    }
-
-    .stat-card:hover {
-        transform: translateY(-8px);
-    }
-
-    .stat-icon {
-        font-size: 25px;
-        margin-bottom: 10px;
-    }
-
-    .stat-number {
-        font-size: 30px;
-        font-weight: bold;
-        color: #0f4c81;
-    }
-
-    .stat-label {
-        color: #64748b;
-        font-size: 14px;
-    }
-
-    /* ---------- CLAIM SECTION ---------- */
-
-    .container {
-        width: 84%;
-        margin: 30px auto 80px;
-    }
-
-    .section-title {
-        text-align: center;
-        margin-bottom: 35px;
-    }
-
-    .section-title h2 {
-        font-size: 30px;
-        color: #123b5d;
-    }
-
-    .section-title p {
-        color: #64748b;
-        margin-top: 8px;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .claim-layout {
-        display: grid;
-        grid-template-columns: 1fr 1.3fr;
-        gap: 25px;
-    }
-
-    /* ---------- CLAIM FORM ---------- */
-
-    .claim-form,
-    .claim-status {
-        background: white;
-        border-radius: 18px;
-        padding: 30px;
-        box-shadow: 0 8px 30px rgba(15,50,80,.08);
-    }
-
-    .claim-form h3,
-    .claim-status h3 {
-        margin-bottom: 22px;
-        color: #123b5d;
-    }
-
-    .form-group {
-        margin-bottom: 17px;
-    }
-
-    .form-group label {
-        display: block;
-        margin-bottom: 7px;
-        font-size: 13px;
-        font-weight: 600;
-        color: #475569;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #dbe5ef;
-        border-radius: 8px;
-        outline: none;
-        transition: .3s;
-    }
-
-    .form-group textarea {
-        height: 80px;
-        resize: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-        border-color: #1685c7;
-        box-shadow: 0 0 0 3px rgba(22,133,199,.1);
-    }
-
-    /* ---------- STATUS ---------- */
-
-    .claim-id {
-        background: #eef8ff;
-        padding: 12px 15px;
-        border-radius: 8px;
-        margin-bottom: 35px;
-        color: #0f6da7;
-        font-weight: 600;
-    }
-
-    .timeline {
-        position: relative;
-        margin-left: 15px;
-    }
-
-    .timeline::before {
-        content: "";
-        position: absolute;
-        left: 16px;
-        top: 15px;
-        width: 3px;
-        height: 80%;
-        background: #dceaf4;
-    }
-
-    .step {
-        display: flex;
-        gap: 20px;
-        margin-bottom: 35px;
-        position: relative;
-        opacity: .4;
-        transition: .5s;
-    }
-
-    .step.active {
-        opacity: 1;
-    }
-
-    .step.completed {
-        opacity: 1;
-    }
-
-    .step-icon {
-        width: 35px;
-        height: 35px;
-        background: #e4edf5;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 2;
-        transition: .5s;
-    }
-
-    .step.active .step-icon,
-    .step.completed .step-icon {
-        background: #1685c7;
-        color: white;
-        box-shadow: 0 0 0 6px rgba(22,133,199,.1);
-    }
-
-    .step-info h4 {
-        color: #334155;
-        margin-bottom: 4px;
-    }
-
-    .step-info p {
-        font-size: 13px;
-        color: #94a3b8;
-    }
-
-    .status-badge {
-        display: inline-block;
-        margin-top: 5px;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 11px;
-        background: #eaf6ff;
-        color: #1685c7;
-    }
-
-    /* ---------- PROCESS ---------- */
-
-    .process {
-        padding: 70px 8%;
-        background: #0f4c81;
-        color: white;
-    }
-
-    .process h2 {
-        text-align: center;
-        margin-bottom: 45px;
+        grid-template-columns: 1fr;
     }
 
     .process-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 30px;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .process-card {
-        text-align: center;
-        position: relative;
+    nav {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 
-    .process-number {
-        width: 65px;
-        height: 65px;
-        margin: auto auto 15px;
-        border-radius: 50%;
-        background: rgba(255,255,255,.12);
-        border: 2px solid rgba(255,255,255,.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        font-weight: bold;
-        animation: glow 2s infinite alternate;
+    .process-grid {
+        grid-template-columns: 1fr;
     }
 
-    .process-card h3 {
-        margin-bottom: 8px;
+    .hero-art {
+        transform: scale(.8);
     }
 
-    .process-card p {
-        font-size: 13px;
-        color: #c9e5f7;
-        line-height: 1.6;
+    .container {
+        width: 92%;
     }
-
-    /* ---------- FOOTER ---------- */
-
-    footer {
-        text-align: center;
-        padding: 25px;
-        color: #64748b;
-        background: white;
-        font-size: 13px;
-    }
-
-    /* ---------- TOAST ---------- */
-
-    .toast {
-        position: fixed;
-        right: 25px;
-        bottom: 25px;
-        background: #123b5d;
-        color: white;
-        padding: 15px 20px;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(0,0,0,.2);
-        transform: translateX(150%);
-        transition: .5s;
-        z-index: 200;
-    }
-
-    .toast.show {
-        transform: translateX(0);
-    }
-
-    /* ---------- ANIMATIONS ---------- */
-
-    @keyframes slideLeft {
-        from {
-            opacity: 0;
-            transform: translateX(-50px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-
-    @keyframes fadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes float {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-15px);
-        }
-    }
-
-    @keyframes pulse {
-        0% {
-            transform: scale(.8);
-            opacity: 0;
-        }
-        50% {
-            opacity: 1;
-        }
-        100% {
-            transform: scale(1.2);
-            opacity: 0;
-        }
-    }
-
-    @keyframes glow {
-        from {
-            box-shadow: 0 0 5px rgba(255,255,255,.1);
-        }
-        to {
-            box-shadow: 0 0 25px rgba(255,255,255,.3);
-        }
-    }
-
-    /* ---------- RESPONSIVE ---------- */
-
-    @media(max-width: 900px) {
-
-        .hero {
-            flex-direction: column;
-            text-align: center;
-            gap: 40px;
-        }
-
-        .hero-text h1 {
-            font-size: 38px;
-        }
-
-        .stats {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .claim-layout {
-            grid-template-columns: 1fr;
-        }
-
-        .process-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        nav {
-            display: none;
-        }
-    }
-
-    @media(max-width: 550px) {
-
-        .stats {
-            grid-template-columns: 1fr;
-        }
-
-        .process-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .hero-art {
-            transform: scale(.8);
-        }
-
-        .container {
-            width: 92%;
-        }
-    }
+}
 </style>
 </head>
 
@@ -587,6 +469,7 @@
 <!-- HEADER -->
 
 <header>
+
     <div class="logo">
         <div class="logo-icon">🛡️</div>
         InsureFlow
@@ -598,6 +481,7 @@
         <a href="#process">Process</a>
         <a href="#contact">Support</a>
     </nav>
+
 </header>
 
 
@@ -626,9 +510,6 @@
 
     <div class="hero-art">
 
-        <div class="circle"></div>
-        <div class="circle"></div>
-
         <div class="shield">
             ✓
         </div>
@@ -644,25 +525,25 @@
 
     <div class="stat-card">
         <div class="stat-icon">📋</div>
-        <div class="stat-number" data-target="1284">0</div>
+        <div class="stat-number">1284</div>
         <div class="stat-label">Total Claims</div>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">⏳</div>
-        <div class="stat-number" data-target="186">0</div>
+        <div class="stat-number">186</div>
         <div class="stat-label">Claims Processing</div>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">✅</div>
-        <div class="stat-number" data-target="967">0</div>
+        <div class="stat-number">967</div>
         <div class="stat-label">Approved Claims</div>
     </div>
 
     <div class="stat-card">
         <div class="stat-icon">💰</div>
-        <div class="stat-number" data-target="84">0</div>
+        <div class="stat-number">84</div>
         <div class="stat-label">₹ Lakhs Paid</div>
     </div>
 
@@ -686,7 +567,7 @@
 
     <div class="claim-layout">
 
-        <!-- FORM -->
+        <!-- CLAIM FORM -->
 
         <div class="claim-form">
 
@@ -714,11 +595,25 @@
 
                     <select id="claimType" required>
 
-                        <option value="">Select Claim Type</option>
-                        <option>Vehicle Accident</option>
-                        <option>Health Insurance</option>
-                        <option>Property Damage</option>
-                        <option>Travel Insurance</option>
+                        <option value="">
+                            Select Claim Type
+                        </option>
+
+                        <option>
+                            Vehicle Accident
+                        </option>
+
+                        <option>
+                            Health Insurance
+                        </option>
+
+                        <option>
+                            Property Damage
+                        </option>
+
+                        <option>
+                            Travel Insurance
+                        </option>
 
                     </select>
 
@@ -765,6 +660,135 @@
                 </div>
 
 
+                <!-- PAYMENT METHOD -->
+
+                <div class="form-group">
+
+                    <label>Payment Method</label>
+
+                    <select
+                        id="paymentMethod"
+                        required
+                        onchange="togglePaymentDetails()"
+                    >
+
+                        <option value="">
+                            Select Payment Method
+                        </option>
+
+                        <option value="bank">
+                            Bank Transfer
+                        </option>
+
+                        <option value="upi">
+                            UPI
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BANK DETAILS -->
+
+                <div id="bankDetails" class="bank-details">
+
+                    <h4 style="margin-bottom:15px;color:#123b5d;">
+                        🏦 Bank Details
+                    </h4>
+
+                    <div class="form-group">
+
+                        <label>Account Holder Name</label>
+
+                        <input
+                            type="text"
+                            id="accountHolder"
+                            placeholder="Enter account holder name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Bank Name</label>
+
+                        <input
+                            type="text"
+                            id="bankName"
+                            placeholder="Enter bank name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Account Number</label>
+
+                        <input
+                            type="text"
+                            id="accountNumber"
+                            placeholder="Enter account number"
+                            inputmode="numeric"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>IFSC Code</label>
+
+                        <input
+                            type="text"
+                            id="ifsc"
+                            placeholder="Example: SBIN0001234"
+                            style="text-transform:uppercase;"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Branch Name</label>
+
+                        <input
+                            type="text"
+                            id="branchName"
+                            placeholder="Enter branch name"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- UPI DETAILS -->
+
+                <div id="upiDetails" class="bank-details">
+
+                    <h4 style="margin-bottom:15px;color:#123b5d;">
+                        📱 UPI Details
+                    </h4>
+
+                    <div class="form-group">
+
+                        <label>UPI ID</label>
+
+                        <input
+                            type="text"
+                            id="upiId"
+                            placeholder="Example: name@upi"
+                        >
+
+                    </div>
+
+                </div>
+
+
                 <button class="btn" type="submit">
                     Submit Claim 🚀
                 </button>
@@ -781,7 +805,10 @@
             <h3>🔎 Claim Tracking</h3>
 
             <div class="claim-id">
-                Claim ID: <strong id="claimID">CLM-2026-4821</strong>
+                Claim ID:
+                <strong id="claimID">
+                    CLM-2026-4821
+                </strong>
             </div>
 
 
@@ -792,9 +819,17 @@
                     <div class="step-icon">✓</div>
 
                     <div class="step-info">
+
                         <h4>Claim Submitted</h4>
-                        <p>Documents received successfully</p>
-                        <span class="status-badge">Completed</span>
+
+                        <p>
+                            Documents received successfully
+                        </p>
+
+                        <span class="status-badge">
+                            Completed
+                        </span>
+
                     </div>
 
                 </div>
@@ -805,9 +840,17 @@
                     <div class="step-icon">🔍</div>
 
                     <div class="step-info">
+
                         <h4>Under Review</h4>
-                        <p>Our team is verifying your claim</p>
-                        <span class="status-badge">Processing</span>
+
+                        <p>
+                            Our team is verifying your claim
+                        </p>
+
+                        <span class="status-badge">
+                            Processing
+                        </span>
+
                     </div>
 
                 </div>
@@ -818,8 +861,13 @@
                     <div class="step-icon">✓</div>
 
                     <div class="step-info">
+
                         <h4>Claim Approved</h4>
-                        <p>Approval decision will appear here</p>
+
+                        <p>
+                            Approval decision will appear here
+                        </p>
+
                     </div>
 
                 </div>
@@ -830,8 +878,13 @@
                     <div class="step-icon">₹</div>
 
                     <div class="step-info">
+
                         <h4>Payment Released</h4>
-                        <p>Payment will be transferred</p>
+
+                        <p>
+                            Payment will be transferred
+                        </p>
+
                     </div>
 
                 </div>
@@ -855,7 +908,9 @@
 
         <div class="process-card">
 
-            <div class="process-number">01</div>
+            <div class="process-number">
+                01
+            </div>
 
             <h3>Submit</h3>
 
@@ -868,7 +923,9 @@
 
         <div class="process-card">
 
-            <div class="process-number">02</div>
+            <div class="process-number">
+                02
+            </div>
 
             <h3>Verify</h3>
 
@@ -881,7 +938,9 @@
 
         <div class="process-card">
 
-            <div class="process-number">03</div>
+            <div class="process-number">
+                03
+            </div>
 
             <h3>Approve</h3>
 
@@ -894,7 +953,9 @@
 
         <div class="process-card">
 
-            <div class="process-number">04</div>
+            <div class="process-number">
+                04
+            </div>
 
             <h3>Payment</h3>
 
@@ -927,172 +988,175 @@
 
 <script>
 
-    /* ---------- COUNTER ANIMATION ---------- */
+/* ---------- PAYMENT METHOD ---------- */
 
-    const counters = document.querySelectorAll(".stat-number");
+function togglePaymentDetails() {
 
-    counters.forEach(counter => {
+    const paymentMethod =
+        document.getElementById("paymentMethod").value;
 
-        const target = Number(counter.dataset.target);
+    const bankDetails =
+        document.getElementById("bankDetails");
 
-        let current = 0;
+    const upiDetails =
+        document.getElementById("upiDetails");
 
-        const increment = target / 80;
+    const bankFields = [
+        document.getElementById("accountHolder"),
+        document.getElementById("bankName"),
+        document.getElementById("accountNumber"),
+        document.getElementById("ifsc"),
+        document.getElementById("branchName")
+    ];
 
-        const updateCounter = () => {
+    const upiField =
+        document.getElementById("upiId");
 
-            current += increment;
 
-            if (current < target) {
+    if (paymentMethod === "bank") {
 
-                counter.textContent =
-                    Math.floor(current).toLocaleString();
+        bankDetails.style.display = "block";
+        upiDetails.style.display = "none";
 
-                requestAnimationFrame(updateCounter);
+        bankFields.forEach(field => {
+            field.required = true;
+        });
 
-            } else {
+        upiField.required = false;
 
-                counter.textContent =
-                    target.toLocaleString();
+    }
 
-            }
+    else if (paymentMethod === "upi") {
 
-        };
+        bankDetails.style.display = "none";
+        upiDetails.style.display = "block";
 
-        updateCounter();
+        bankFields.forEach(field => {
+            field.required = false;
+        });
+
+        upiField.required = true;
+
+    }
+
+    else {
+
+        bankDetails.style.display = "none";
+        upiDetails.style.display = "none";
+
+        bankFields.forEach(field => {
+            field.required = false;
+        });
+
+        upiField.required = false;
+    }
+}
+
+
+/* ---------- SCROLL ---------- */
+
+function scrollToClaims() {
+
+    document.getElementById("claims")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* ---------- CLAIM SUBMISSION ---------- */
+
+const form =
+    document.getElementById("claimForm");
+
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    /* Generate random claim ID */
+
+    const randomNumber =
+        Math.floor(1000 + Math.random() * 9000);
+
+    const claimID =
+        "CLM-2026-" + randomNumber;
+
+
+    document.getElementById("claimID")
+        .textContent = claimID;
+
+
+    /* Show notification */
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.classList.add("show");
+
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3500);
+
+
+    /* Reset form */
+
+    form.reset();
+
+    togglePaymentDetails();
+
+
+    /* Animate claim status */
+
+    animateClaim();
+
+});
+
+
+/* ---------- CLAIM STATUS ANIMATION ---------- */
+
+function animateClaim() {
+
+    const steps =
+        document.querySelectorAll(".step");
+
+
+    steps.forEach(step => {
+
+        step.classList.remove("active");
 
     });
 
 
-    /* ---------- SCROLL ---------- */
-
-    function scrollToClaims() {
-
-        document.getElementById("claims")
-            .scrollIntoView({
-                behavior: "smooth"
-            });
-
-    }
+    steps[0].classList.add("completed");
 
 
-    /* ---------- CLAIM SUBMISSION ---------- */
+    setTimeout(() => {
 
-    const form = document.getElementById("claimForm");
+        steps[1].classList.add("active");
 
-    form.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const policy =
-            document.getElementById("policy").value;
-
-        const claimType =
-            document.getElementById("claimType").value;
-
-        /* Generate random claim ID */
-
-        const randomNumber =
-            Math.floor(1000 + Math.random() * 9000);
-
-        const claimID =
-            "CLM-2026-" + randomNumber;
-
-        document.getElementById("claimID")
-            .textContent = claimID;
+    }, 500);
 
 
-        /* Show notification */
+    setTimeout(() => {
 
-        const toast =
-            document.getElementById("toast");
+        steps[2].classList.add("active");
 
-        toast.classList.add("show");
-
-        setTimeout(() => {
-
-            toast.classList.remove("show");
-
-        }, 3500);
+    }, 2500);
 
 
-        /* Reset form */
+    setTimeout(() => {
 
-        form.reset();
+        steps[3].classList.add("active");
 
+    }, 4500);
 
-        /* Animate claim status */
-
-        animateClaim();
-
-    });
-
-
-    /* ---------- CLAIM STATUS ANIMATION ---------- */
-
-    function animateClaim() {
-
-        const steps =
-            document.querySelectorAll(".step");
-
-        steps.forEach(step => {
-
-            step.classList.remove("active");
-
-        });
-
-
-        steps[0].classList.add("completed");
-
-
-        setTimeout(() => {
-
-            steps[1].classList.add("active");
-
-        }, 500);
-
-
-        setTimeout(() => {
-
-            steps[2].classList.add("active");
-
-        }, 2500);
-
-
-        setTimeout(() => {
-
-            steps[3].classList.add("active");
-
-        }, 4500);
-
-    }
-
-
-    /* ---------- SCROLL REVEAL ---------- */
-
-    const cards =
-        document.querySelectorAll(".stat-card, .claim-form, .claim-status");
-
-    const observer =
-        new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.style.animation =
-                        "fadeUp .7s ease forwards";
-
-                }
-
-            });
-
-        }, {
-            threshold: .2
-        });
-
-
-    cards.forEach(card => observer.observe(card));
+}
 
 </script>
 
