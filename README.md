@@ -1,86 +1,219 @@
-<div class="stat-card">
-    <div class="stat-icon">📋</div>
-    <div class="stat-number">1284</div>
-    <div class="stat-label">Total Claims</div>
+<!-- PAYMENT RELEASED -->
+
+<div class="step">
+
+    <div class="step-icon">₹</div>
+
+    <div class="step-info">
+
+        <h4>Payment Released</h4>
+
+        <p>
+            Fill your bank account details to receive the approved claim amount.
+        </p>
+
+        <button
+            type="button"
+            class="payment-btn"
+            onclick="showBankForm()">
+            Fill Bank Account Details
+        </button>
+
+        <!-- BANK ACCOUNT FORM -->
+
+        <div id="paymentBankForm" class="payment-bank-form">
+
+            <h4>🏦 Bank Account Details</h4>
+
+            <div class="form-group">
+
+                <label>Account Holder Name</label>
+
+                <input
+                    type="text"
+                    id="paymentAccountHolder"
+                    placeholder="Enter account holder name"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Bank Name</label>
+
+                <input
+                    type="text"
+                    id="paymentBankName"
+                    placeholder="Enter bank name"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Account Number</label>
+
+                <input
+                    type="text"
+                    id="paymentAccountNumber"
+                    placeholder="Enter account number"
+                    inputmode="numeric"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>IFSC Code</label>
+
+                <input
+                    type="text"
+                    id="paymentIFSC"
+                    placeholder="Example: SBIN0001234"
+                    style="text-transform:uppercase;"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Branch Name</label>
+
+                <input
+                    type="text"
+                    id="paymentBranch"
+                    placeholder="Enter branch name"
+                >
+
+            </div>
+
+            <button
+                type="button"
+                class="btn"
+                onclick="saveBankDetails()">
+                Save Bank Details
+            </button>
+
+        </div>
+
+        <span
+            id="paymentStatus"
+            class="status-badge"
+            style="display:none;">
+            Bank Details Saved ✓
+        </span>
+
+    </div>
+
 </div>
+/* ---------- PAYMENT RELEASED BANK FORM ---------- */
 
-<div class="stat-card">
-    <div class="stat-icon">⏳</div>
-    <div class="stat-number">186</div>
-    <div class="stat-label">Claims Processing</div>
-</div>
+.payment-btn {
+    margin-top: 10px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #1685c7;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .3s;
+}
 
-<div class="stat-card">
-    <div class="stat-icon">✅</div>
-    <div class="stat-number">967</div>
-    <div class="stat-label">Approved Claims</div>
-</div>
+.payment-btn:hover {
+    background: #0f6da7;
+    transform: translateY(-2px);
+}
 
-<div class="stat-card">
-    <div class="stat-icon">💰</div>
-    <div class="stat-number">84</div>
-    <div class="stat-label">₹ Lakhs Paid</div>
-</div>
-/* ---------- ANIMATED STATISTICS ---------- */
+.payment-bank-form {
+    display: none;
+    margin-top: 15px;
+    padding: 18px;
+    background: #f8fbff;
+    border: 1px solid #dbeaf5;
+    border-radius: 12px;
+}
 
-const statNumbers = document.querySelectorAll(".stat-number");
+.payment-bank-form h4 {
+    margin-bottom: 15px;
+    color: #123b5d;
+}
 
-function animateNumbers() {
+.payment-bank-form .form-group {
+    margin-bottom: 12px;
+}
 
-    statNumbers.forEach(stat => {
+.payment-bank-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dbe5ef;
+    border-radius: 7px;
+    outline: none;
+}
 
-        const target = parseInt(stat.textContent);
+.payment-bank-form input:focus {
+    border-color: #1685c7;
+    box-shadow: 0 0 0 3px rgba(22,133,199,.1);
+}
 
-        let current = 1;
+.payment-bank-form .btn {
+    margin-top: 5px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+/* ---------- PAYMENT BANK DETAILS ---------- */
 
-        // Start from 1
-        stat.textContent = current;
+function showBankForm() {
 
-        // Calculate speed based on target
-        const duration = 2000; // 2 seconds
-        const increment = Math.max(1, Math.ceil(target / 100));
+    const bankForm =
+        document.getElementById("paymentBankForm");
 
-        const timer = setInterval(() => {
-
-            current += increment;
-
-            if (current >= target) {
-
-                current = target;
-                clearInterval(timer);
-
-            }
-
-            stat.textContent = current;
-
-        }, duration / 100);
-
-    });
+    bankForm.style.display = "block";
 
 }
 
 
-/* Start animation when statistics section is visible */
+/* ---------- SAVE BANK DETAILS ---------- */
 
-const statsSection = document.querySelector(".stats");
+function saveBankDetails() {
 
-const observer = new IntersectionObserver((entries) => {
+    const accountHolder =
+        document.getElementById("paymentAccountHolder").value.trim();
 
-    entries.forEach(entry => {
+    const bankName =
+        document.getElementById("paymentBankName").value.trim();
 
-        if (entry.isIntersecting) {
+    const accountNumber =
+        document.getElementById("paymentAccountNumber").value.trim();
 
-            animateNumbers();
+    const ifsc =
+        document.getElementById("paymentIFSC").value.trim();
 
-            observer.unobserve(statsSection);
-
-        }
-
-    });
-
-}, {
-    threshold: 0.3
-});
+    const branch =
+        document.getElementById("paymentBranch").value.trim();
 
 
-observer.observe(statsSection);
+    if (
+        accountHolder === "" ||
+        bankName === "" ||
+        accountNumber === "" ||
+        ifsc === "" ||
+        branch === ""
+    ) {
+
+        alert("Please fill all bank account details.");
+
+        return;
+    }
+
+
+    document.getElementById("paymentBankForm")
+        .style.display = "none";
+
+
+    document.getElementById("paymentStatus")
+        .style.display = "inline-block";
+
+
+    alert("Bank account details saved successfully!");
+}
